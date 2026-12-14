@@ -11,8 +11,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "libmupen64plus",
-            url: "https://github.com/Provenance-Emu/Core-Mupen64Plus/releases/download/v0.1.0/libmupen64plus.xcframework.zip",
-            checksum: "0000000000000000000000000000000000000000000000000000000000000000"
+            url: "https://github.com/Provenance-Emu/Core-Mupen64Plus/releases/download/v0.1.2/libmupen64plus.xcframework.zip",
+            checksum: "46383f5ea56e6fcf897fdba50c01b7c8e57d2a4f4849ea2078013187a7f3f5a7"
         )
     ]
 )
