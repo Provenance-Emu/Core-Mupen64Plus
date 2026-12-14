@@ -497,6 +497,10 @@
     ],
     "mupen64plus/main/rom.h": [
       [
+        "#include <md5.h>",
+        "#include \"md5.h\""
+      ],
+      [
         "#include \"api/m64p_types.h\"",
         "#include \"../api/m64p_types.h\""
       ]
