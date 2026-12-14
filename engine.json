@@ -218,7 +218,9 @@
     "mupen64plus-core/src/plugin/dummy_input.h": "mupen64plus/plugin/dummy_input.h",
     "mupen64plus-core/src/plugin/dummy_rsp.h": "mupen64plus/plugin/dummy_rsp.h",
     "mupen64plus-core/src/plugin/dummy_video.h": "mupen64plus/plugin/dummy_video.h",
-    "mupen64plus-core/src/plugin/plugin.h": "mupen64plus/plugin/plugin.h"
+    "mupen64plus-core/src/plugin/plugin.h": "mupen64plus/plugin/plugin.h",
+    "mupen64plus-core/subprojects/md5/md5.h": "mupen64plus/main/md5.h",
+    "mupen64plus-core/src/device/r4300/opcodes.md": "mupen64plus/device/r4300/opcodes.md"
   },
   "header_rewrites": {
     "mupen64plus/backends/api/controller_input_backend.h": [
