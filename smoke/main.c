@@ -16,6 +16,7 @@
 #include <mupen64plus/main/version.h>
 
 #include <pthread.h>
+#include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -120,7 +121,7 @@ void new_vi(void)
         break;
     case 5:
         if (vi_count >= LOAD_AT) {
-            CoreDoCommand(M64CMD_STATE_LOAD, 0, state_path);
+            if (CoreDoCommand(M64CMD_STATE_LOAD, 0, state_path) != M64ERR_SUCCESS) FAIL("state load request");
             phase = 3;
         }
         break;
@@ -147,8 +148,19 @@ static void debug_message(void *context, int level, const char *message)
 
 static void put32(uint8_t *p, uint32_t v) { p[0] = v >> 24; p[1] = v >> 16; p[2] = v >> 8; p[3] = (uint8_t)v; }
 
+static void watchdog(int sig)
+{
+    (void)sig;
+    static const char msg[] = "smoke: FAIL: no progress within 120 s (VIs stopped?)\n";
+    write(2, msg, sizeof msg - 1);
+    _exit(1);
+}
+
 int main(void)
 {
+    // The run's own stop depends on VIs arriving, so bound it by wall-clock time too.
+    signal(SIGALRM, watchdog);
+    alarm(120);
     char dir[] = "/tmp/m64p-smoke-XXXXXX";
     if (!mkdtemp(dir)) FAIL("mkdtemp");
     snprintf(state_path, sizeof state_path, "%s/smoke.st", dir);
