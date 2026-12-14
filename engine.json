@@ -599,11 +599,12 @@
   ],
   "smoke": "smoke/main.c",
   "smoke_flags": [
-    "-std=gnu11",
-    "-framework",
-    "CoreFoundation"
+    "-std=gnu11"
   ],
   "link": [
     "z"
+  ],
+  "link_frameworks": [
+    "CoreFoundation"
   ]
 }
