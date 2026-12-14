@@ -1,0 +1,607 @@
+{
+  "module": "libmupen64plus",
+  "compiler": "clang",
+  "engine": "mupen64plus-core",
+  "revision": "e8ac73c224cafd7b6a643c68cf9f9f298ba93754",
+  "license": [
+    "mupen64plus-core/LICENSES",
+    "mupen64plus-core/doc/gpl-license"
+  ],
+  "flags": [
+    "-D__unix__",
+    "-DGCC",
+    "-DM64P_PLUGIN_API=1",
+    "-DMUPENPLUSAPI=1",
+    "-DIN_OPENEMU=1",
+    "-DPIC=1",
+    "-DM64P_PARALLEL=1",
+    "-DNO_ASM=1",
+    "-DPROVENANCE=1",
+    "-DNOCRYPT",
+    "-DNOUNCRYPT",
+    "-Wno-everything"
+  ],
+  "c_flags": [
+    "-std=gnu11"
+  ],
+  "includes": [
+    "mupen64plus-core/src",
+    "mupen64plus-core/subprojects",
+    "mupen64plus-core/subprojects/md5",
+    "mupen64plus-core/subprojects/xxhash",
+    "compat/SDL"
+  ],
+  "sources": [
+    "mupen64plus-core/src/api/callbacks.c",
+    "mupen64plus-core/src/api/common.c",
+    "mupen64plus-core/src/api/config.c",
+    "mupen64plus-core/src/api/debugger.c",
+    "mupen64plus-core/src/api/frontend.c",
+    "mupen64plus-core/src/asm_defines/asm_defines.c",
+    "mupen64plus-core/src/backends/api/video_capture_backend.c",
+    "mupen64plus-core/src/backends/clock_ctime_plus_delta.c",
+    "mupen64plus-core/src/backends/dummy_video_capture.c",
+    "mupen64plus-core/src/backends/file_storage.c",
+    "mupen64plus-core/src/backends/plugins_compat/audio_plugin_compat.c",
+    "mupen64plus-core/src/backends/plugins_compat/input_plugin_compat.c",
+    "mupen64plus-core/src/device/cart/af_rtc.c",
+    "mupen64plus-core/src/device/cart/cart.c",
+    "mupen64plus-core/src/device/cart/cart_rom.c",
+    "mupen64plus-core/src/device/cart/eeprom.c",
+    "mupen64plus-core/src/device/cart/flashram.c",
+    "mupen64plus-core/src/device/cart/is_viewer.c",
+    "mupen64plus-core/src/device/cart/sram.c",
+    "mupen64plus-core/src/device/controllers/game_controller.c",
+    "mupen64plus-core/src/device/controllers/vru_controller.c",
+    "mupen64plus-core/src/device/controllers/paks/biopak.c",
+    "mupen64plus-core/src/device/controllers/paks/mempak.c",
+    "mupen64plus-core/src/device/controllers/paks/rumblepak.c",
+    "mupen64plus-core/src/device/controllers/paks/transferpak.c",
+    "mupen64plus-core/src/device/dd/dd_controller.c",
+    "mupen64plus-core/src/device/dd/disk.c",
+    "mupen64plus-core/src/device/device.c",
+    "mupen64plus-core/src/device/gb/gb_cart.c",
+    "mupen64plus-core/src/device/gb/m64282fp.c",
+    "mupen64plus-core/src/device/gb/mbc3_rtc.c",
+    "mupen64plus-core/src/device/memory/memory.c",
+    "mupen64plus-core/src/device/pif/bootrom_hle.c",
+    "mupen64plus-core/src/device/pif/cic.c",
+    "mupen64plus-core/src/device/pif/n64_cic_nus_6105.c",
+    "mupen64plus-core/src/device/pif/pif.c",
+    "mupen64plus-core/src/device/r4300/cached_interp.c",
+    "mupen64plus-core/src/device/r4300/cp0.c",
+    "mupen64plus-core/src/device/r4300/cp1.c",
+    "mupen64plus-core/src/device/r4300/cp2.c",
+    "mupen64plus-core/src/device/r4300/idec.c",
+    "mupen64plus-core/src/device/r4300/interrupt.c",
+    "mupen64plus-core/src/device/r4300/pure_interp.c",
+    "mupen64plus-core/src/device/r4300/r4300_core.c",
+    "mupen64plus-core/src/device/r4300/tlb.c",
+    "mupen64plus-core/src/device/rcp/ai/ai_controller.c",
+    "mupen64plus-core/src/device/rcp/mi/mi_controller.c",
+    "mupen64plus-core/src/device/rcp/pi/pi_controller.c",
+    "mupen64plus-core/src/device/rcp/rdp/fb.c",
+    "mupen64plus-core/src/device/rcp/rdp/rdp_core.c",
+    "mupen64plus-core/src/device/rcp/ri/ri_controller.c",
+    "mupen64plus-core/src/device/rcp/rsp/rsp_core.c",
+    "mupen64plus-core/src/device/rcp/si/si_controller.c",
+    "mupen64plus-core/src/device/rcp/vi/vi_controller.c",
+    "mupen64plus-core/src/device/rdram/rdram.c",
+    "mupen64plus-core/src/main/cheat.c",
+    "mupen64plus-core/src/main/lirc.c",
+    "mupen64plus-core/src/main/main.c",
+    "mupen64plus-core/src/main/rom.c",
+    "mupen64plus-core/src/main/savestates.c",
+    "mupen64plus-core/src/main/sdl_key_converter.c",
+    "mupen64plus-core/src/main/util.c",
+    "mupen64plus-core/src/main/workqueue.c",
+    "mupen64plus-core/src/osal/dynamiclib_unix.c",
+    "mupen64plus-core/src/osal/files_macos.c",
+    "mupen64plus-core/src/plugin/dummy_audio.c",
+    "mupen64plus-core/src/plugin/dummy_input.c",
+    "mupen64plus-core/src/plugin/dummy_rsp.c",
+    "mupen64plus-core/src/plugin/dummy_video.c",
+    "mupen64plus-core/src/plugin/plugin.c",
+    "mupen64plus-core/subprojects/md5/md5.c",
+    "mupen64plus-core/subprojects/minizip/ioapi.c",
+    "mupen64plus-core/subprojects/minizip/unzip.c",
+    "mupen64plus-core/subprojects/minizip/zip.c"
+  ],
+  "headers": {
+    "mupen64plus-core/src/api/callbacks.h": "mupen64plus/api/callbacks.h",
+    "mupen64plus-core/src/api/config.h": "mupen64plus/api/config.h",
+    "mupen64plus-core/src/api/debugger.h": "mupen64plus/api/debugger.h",
+    "mupen64plus-core/src/api/m64p_common.h": "mupen64plus/api/m64p_common.h",
+    "mupen64plus-core/src/api/m64p_config.h": "mupen64plus/api/m64p_config.h",
+    "mupen64plus-core/src/api/m64p_debugger.h": "mupen64plus/api/m64p_debugger.h",
+    "mupen64plus-core/src/api/m64p_frontend.h": "mupen64plus/api/m64p_frontend.h",
+    "mupen64plus-core/src/api/m64p_plugin.h": "mupen64plus/api/m64p_plugin.h",
+    "mupen64plus-core/src/api/m64p_types.h": "mupen64plus/api/m64p_types.h",
+    "mupen64plus-core/src/api/m64p_vidext.h": "mupen64plus/api/m64p_vidext.h",
+    "mupen64plus-core/src/api/vidext.h": "mupen64plus/api/vidext.h",
+    "mupen64plus-core/src/backends/api/audio_out_backend.h": "mupen64plus/backends/api/audio_out_backend.h",
+    "mupen64plus-core/src/backends/api/clock_backend.h": "mupen64plus/backends/api/clock_backend.h",
+    "mupen64plus-core/src/backends/api/controller_input_backend.h": "mupen64plus/backends/api/controller_input_backend.h",
+    "mupen64plus-core/src/backends/api/joybus.h": "mupen64plus/backends/api/joybus.h",
+    "mupen64plus-core/src/backends/api/rumble_backend.h": "mupen64plus/backends/api/rumble_backend.h",
+    "mupen64plus-core/src/backends/api/storage_backend.h": "mupen64plus/backends/api/storage_backend.h",
+    "mupen64plus-core/src/backends/api/video_capture_backend.h": "mupen64plus/backends/api/video_capture_backend.h",
+    "mupen64plus-core/src/backends/clock_ctime_plus_delta.h": "mupen64plus/backends/clock_ctime_plus_delta.h",
+    "mupen64plus-core/src/backends/file_storage.h": "mupen64plus/backends/file_storage.h",
+    "mupen64plus-core/src/backends/plugins_compat/plugins_compat.h": "mupen64plus/backends/plugins_compat/plugins_compat.h",
+    "mupen64plus-core/src/debugger/dbg_breakpoints.h": "mupen64plus/debugger/dbg_breakpoints.h",
+    "mupen64plus-core/src/debugger/dbg_debugger.h": "mupen64plus/debugger/dbg_debugger.h",
+    "mupen64plus-core/src/debugger/dbg_decoder.h": "mupen64plus/debugger/dbg_decoder.h",
+    "mupen64plus-core/src/debugger/dbg_decoder_local.h": "mupen64plus/debugger/dbg_decoder_local.h",
+    "mupen64plus-core/src/debugger/dbg_memory.h": "mupen64plus/debugger/dbg_memory.h",
+    "mupen64plus-core/src/device/cart/af_rtc.h": "mupen64plus/device/cart/af_rtc.h",
+    "mupen64plus-core/src/device/cart/cart.h": "mupen64plus/device/cart/cart.h",
+    "mupen64plus-core/src/device/cart/cart_rom.h": "mupen64plus/device/cart/cart_rom.h",
+    "mupen64plus-core/src/device/cart/eeprom.h": "mupen64plus/device/cart/eeprom.h",
+    "mupen64plus-core/src/device/cart/flashram.h": "mupen64plus/device/cart/flashram.h",
+    "mupen64plus-core/src/device/cart/is_viewer.h": "mupen64plus/device/cart/is_viewer.h",
+    "mupen64plus-core/src/device/cart/sram.h": "mupen64plus/device/cart/sram.h",
+    "mupen64plus-core/src/device/controllers/game_controller.h": "mupen64plus/device/controllers/game_controller.h",
+    "mupen64plus-core/src/device/controllers/paks/biopak.h": "mupen64plus/device/controllers/paks/biopak.h",
+    "mupen64plus-core/src/device/controllers/paks/mempak.h": "mupen64plus/device/controllers/paks/mempak.h",
+    "mupen64plus-core/src/device/controllers/paks/rumblepak.h": "mupen64plus/device/controllers/paks/rumblepak.h",
+    "mupen64plus-core/src/device/controllers/paks/transferpak.h": "mupen64plus/device/controllers/paks/transferpak.h",
+    "mupen64plus-core/src/device/controllers/vru_controller.h": "mupen64plus/device/controllers/vru_controller.h",
+    "mupen64plus-core/src/device/dd/dd_controller.h": "mupen64plus/device/dd/dd_controller.h",
+    "mupen64plus-core/src/device/dd/disk.h": "mupen64plus/device/dd/disk.h",
+    "mupen64plus-core/src/device/device.h": "mupen64plus/device/device.h",
+    "mupen64plus-core/src/device/gb/gb_cart.h": "mupen64plus/device/gb/gb_cart.h",
+    "mupen64plus-core/src/device/gb/m64282fp.h": "mupen64plus/device/gb/m64282fp.h",
+    "mupen64plus-core/src/device/gb/mbc3_rtc.h": "mupen64plus/device/gb/mbc3_rtc.h",
+    "mupen64plus-core/src/device/memory/memory.h": "mupen64plus/device/memory/memory.h",
+    "mupen64plus-core/src/device/pif/bootrom_hle.h": "mupen64plus/device/pif/bootrom_hle.h",
+    "mupen64plus-core/src/device/pif/cic.h": "mupen64plus/device/pif/cic.h",
+    "mupen64plus-core/src/device/pif/n64_cic_nus_6105.h": "mupen64plus/device/pif/n64_cic_nus_6105.h",
+    "mupen64plus-core/src/device/pif/pif.h": "mupen64plus/device/pif/pif.h",
+    "mupen64plus-core/src/device/r4300/cached_interp.h": "mupen64plus/device/r4300/cached_interp.h",
+    "mupen64plus-core/src/device/r4300/cp0.h": "mupen64plus/device/r4300/cp0.h",
+    "mupen64plus-core/src/device/r4300/cp1.h": "mupen64plus/device/r4300/cp1.h",
+    "mupen64plus-core/src/device/r4300/cp2.h": "mupen64plus/device/r4300/cp2.h",
+    "mupen64plus-core/src/device/r4300/fpu.h": "mupen64plus/device/r4300/fpu.h",
+    "mupen64plus-core/src/device/r4300/idec.h": "mupen64plus/device/r4300/idec.h",
+    "mupen64plus-core/src/device/r4300/instr_counters.h": "mupen64plus/device/r4300/instr_counters.h",
+    "mupen64plus-core/src/device/r4300/interrupt.h": "mupen64plus/device/r4300/interrupt.h",
+    "mupen64plus-core/src/device/r4300/new_dynarec/arm/arm_cpu_features.h": "mupen64plus/device/r4300/new_dynarec/arm/arm_cpu_features.h",
+    "mupen64plus-core/src/device/r4300/new_dynarec/arm/assem_arm.h": "mupen64plus/device/r4300/new_dynarec/arm/assem_arm.h",
+    "mupen64plus-core/src/device/r4300/new_dynarec/arm64/assem_arm64.h": "mupen64plus/device/r4300/new_dynarec/arm64/assem_arm64.h",
+    "mupen64plus-core/src/device/r4300/new_dynarec/new_dynarec.h": "mupen64plus/device/r4300/new_dynarec/new_dynarec.h",
+    "mupen64plus-core/src/device/r4300/new_dynarec/x64/assem_x64.h": "mupen64plus/device/r4300/new_dynarec/x64/assem_x64.h",
+    "mupen64plus-core/src/device/r4300/new_dynarec/x86/assem_x86.h": "mupen64plus/device/r4300/new_dynarec/x86/assem_x86.h",
+    "mupen64plus-core/src/device/r4300/pure_interp.h": "mupen64plus/device/r4300/pure_interp.h",
+    "mupen64plus-core/src/device/r4300/r4300_core.h": "mupen64plus/device/r4300/r4300_core.h",
+    "mupen64plus-core/src/device/r4300/recomp.h": "mupen64plus/device/r4300/recomp.h",
+    "mupen64plus-core/src/device/r4300/recomp_types.h": "mupen64plus/device/r4300/recomp_types.h",
+    "mupen64plus-core/src/device/r4300/tlb.h": "mupen64plus/device/r4300/tlb.h",
+    "mupen64plus-core/src/device/r4300/x86/assemble.h": "mupen64plus/device/r4300/x86/assemble.h",
+    "mupen64plus-core/src/device/r4300/x86/assemble_struct.h": "mupen64plus/device/r4300/x86/assemble_struct.h",
+    "mupen64plus-core/src/device/r4300/x86/interpret.h": "mupen64plus/device/r4300/x86/interpret.h",
+    "mupen64plus-core/src/device/r4300/x86/regcache.h": "mupen64plus/device/r4300/x86/regcache.h",
+    "mupen64plus-core/src/device/r4300/x86_64/assemble.h": "mupen64plus/device/r4300/x86_64/assemble.h",
+    "mupen64plus-core/src/device/r4300/x86_64/assemble_struct.h": "mupen64plus/device/r4300/x86_64/assemble_struct.h",
+    "mupen64plus-core/src/device/r4300/x86_64/interpret.h": "mupen64plus/device/r4300/x86_64/interpret.h",
+    "mupen64plus-core/src/device/r4300/x86_64/regcache.h": "mupen64plus/device/r4300/x86_64/regcache.h",
+    "mupen64plus-core/src/device/rcp/ai/ai_controller.h": "mupen64plus/device/rcp/ai/ai_controller.h",
+    "mupen64plus-core/src/device/rcp/mi/mi_controller.h": "mupen64plus/device/rcp/mi/mi_controller.h",
+    "mupen64plus-core/src/device/rcp/pi/pi_controller.h": "mupen64plus/device/rcp/pi/pi_controller.h",
+    "mupen64plus-core/src/device/rcp/rdp/fb.h": "mupen64plus/device/rcp/rdp/fb.h",
+    "mupen64plus-core/src/device/rcp/rdp/rdp_core.h": "mupen64plus/device/rcp/rdp/rdp_core.h",
+    "mupen64plus-core/src/device/rcp/ri/ri_controller.h": "mupen64plus/device/rcp/ri/ri_controller.h",
+    "mupen64plus-core/src/device/rcp/rsp/rsp_core.h": "mupen64plus/device/rcp/rsp/rsp_core.h",
+    "mupen64plus-core/src/device/rcp/si/si_controller.h": "mupen64plus/device/rcp/si/si_controller.h",
+    "mupen64plus-core/src/device/rcp/vi/vi_controller.h": "mupen64plus/device/rcp/vi/vi_controller.h",
+    "mupen64plus-core/src/device/rdram/rdram.h": "mupen64plus/device/rdram/rdram.h",
+    "mupen64plus-core/src/main/cheat.h": "mupen64plus/main/cheat.h",
+    "mupen64plus-core/src/main/eventloop.h": "mupen64plus/main/eventloop.h",
+    "mupen64plus-core/src/main/lirc.h": "mupen64plus/main/lirc.h",
+    "mupen64plus-core/src/main/list.h": "mupen64plus/main/list.h",
+    "mupen64plus-core/src/main/main.h": "mupen64plus/main/main.h",
+    "mupen64plus-core/src/main/netplay.h": "mupen64plus/main/netplay.h",
+    "mupen64plus-core/src/main/profile.h": "mupen64plus/main/profile.h",
+    "mupen64plus-core/src/main/rom.h": "mupen64plus/main/rom.h",
+    "mupen64plus-core/src/main/savestates.h": "mupen64plus/main/savestates.h",
+    "mupen64plus-core/src/main/screenshot.h": "mupen64plus/main/screenshot.h",
+    "mupen64plus-core/src/main/sdl_key_converter.h": "mupen64plus/main/sdl_key_converter.h",
+    "mupen64plus-core/src/main/util.h": "mupen64plus/main/util.h",
+    "mupen64plus-core/src/main/version.h": "mupen64plus/main/version.h",
+    "mupen64plus-core/src/main/workqueue.h": "mupen64plus/main/workqueue.h",
+    "mupen64plus-core/src/osal/dynamiclib.h": "mupen64plus/osal/dynamiclib.h",
+    "mupen64plus-core/src/osal/files.h": "mupen64plus/osal/files.h",
+    "mupen64plus-core/src/osal/preproc.h": "mupen64plus/osal/preproc.h",
+    "mupen64plus-core/src/osd/oglft_c.h": "mupen64plus/osd/oglft_c.h",
+    "mupen64plus-core/src/osd/osd.h": "mupen64plus/osd/osd.h",
+    "mupen64plus-core/src/plugin/dummy_audio.h": "mupen64plus/plugin/dummy_audio.h",
+    "mupen64plus-core/src/plugin/dummy_input.h": "mupen64plus/plugin/dummy_input.h",
+    "mupen64plus-core/src/plugin/dummy_rsp.h": "mupen64plus/plugin/dummy_rsp.h",
+    "mupen64plus-core/src/plugin/dummy_video.h": "mupen64plus/plugin/dummy_video.h",
+    "mupen64plus-core/src/plugin/plugin.h": "mupen64plus/plugin/plugin.h"
+  },
+  "header_rewrites": {
+    "mupen64plus/backends/api/controller_input_backend.h": [
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../../api/m64p_types.h\""
+      ]
+    ],
+    "mupen64plus/backends/api/video_capture_backend.h": [
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../../api/m64p_types.h\""
+      ]
+    ],
+    "mupen64plus/backends/clock_ctime_plus_delta.h": [
+      [
+        "#include \"backends/api/clock_backend.h\"",
+        "#include \"api/clock_backend.h\""
+      ]
+    ],
+    "mupen64plus/backends/plugins_compat/plugins_compat.h": [
+      [
+        "#include \"backends/api/audio_out_backend.h\"",
+        "#include \"../api/audio_out_backend.h\""
+      ],
+      [
+        "#include \"backends/api/controller_input_backend.h\"",
+        "#include \"../api/controller_input_backend.h\""
+      ],
+      [
+        "#include \"backends/api/joybus.h\"",
+        "#include \"../api/joybus.h\""
+      ],
+      [
+        "#include \"backends/api/rumble_backend.h\"",
+        "#include \"../api/rumble_backend.h\""
+      ]
+    ],
+    "mupen64plus/debugger/dbg_debugger.h": [
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../api/m64p_types.h\""
+      ]
+    ],
+    "mupen64plus/device/cart/cart.h": [
+      [
+        "#include \"backends/api/joybus.h\"",
+        "#include \"../../backends/api/joybus.h\""
+      ]
+    ],
+    "mupen64plus/device/cart/cart_rom.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/controllers/game_controller.h": [
+      [
+        "#include \"backends/api/joybus.h\"",
+        "#include \"../../backends/api/joybus.h\""
+      ]
+    ],
+    "mupen64plus/device/controllers/paks/biopak.h": [
+      [
+        "#include \"device/controllers/game_controller.h\"",
+        "#include \"../game_controller.h\""
+      ]
+    ],
+    "mupen64plus/device/controllers/vru_controller.h": [
+      [
+        "#include \"backends/api/joybus.h\"",
+        "#include \"../../backends/api/joybus.h\""
+      ]
+    ],
+    "mupen64plus/device/dd/dd_controller.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/memory/memory.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/pif/pif.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/r4300/cp1.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/r4300/cp2.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/r4300/idec.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/r4300/new_dynarec/new_dynarec.h": [
+      [
+        "#include \"device/r4300/recomp_types.h\"",
+        "#include \"../recomp_types.h\""
+      ]
+    ],
+    "mupen64plus/device/r4300/r4300_core.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/r4300/x86/assemble.h": [
+      [
+        "#include \"api/callbacks.h\"",
+        "#include \"../../../api/callbacks.h\""
+      ],
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../../../api/m64p_types.h\""
+      ],
+      [
+        "#include \"device/r4300/recomp.h\"",
+        "#include \"../recomp.h\""
+      ],
+      [
+        "#include \"main/main.h\"",
+        "#include \"../../../main/main.h\""
+      ],
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/r4300/x86_64/assemble.h": [
+      [
+        "#include \"api/callbacks.h\"",
+        "#include \"../../../api/callbacks.h\""
+      ],
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../../../api/m64p_types.h\""
+      ],
+      [
+        "#include \"device/r4300/recomp.h\"",
+        "#include \"../recomp.h\""
+      ],
+      [
+        "#include \"main/main.h\"",
+        "#include \"../../../main/main.h\""
+      ],
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/rcp/ai/ai_controller.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/rcp/mi/mi_controller.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/rcp/pi/pi_controller.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/rcp/rdp/fb.h": [
+      [
+        "#include \"api/m64p_plugin.h\"",
+        "#include \"../../../api/m64p_plugin.h\""
+      ]
+    ],
+    "mupen64plus/device/rcp/rdp/rdp_core.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/rcp/ri/ri_controller.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/rcp/rsp/rsp_core.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/rcp/si/si_controller.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/rcp/vi/vi_controller.h": [
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../../../api/m64p_types.h\""
+      ],
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/device/rdram/rdram.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/main/cheat.h": [
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../api/m64p_types.h\""
+      ]
+    ],
+    "mupen64plus/main/list.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/main/main.h": [
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../api/m64p_types.h\""
+      ],
+      [
+        "#include \"device/device.h\"",
+        "#include \"../device/device.h\""
+      ],
+      [
+        "#include \"main/cheat.h\"",
+        "#include \"cheat.h\""
+      ],
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/main/netplay.h": [
+      [
+        "#include \"device/pif/pif.h\"",
+        "#include \"../device/pif/pif.h\""
+      ],
+      [
+        "#include \"device/r4300/cp0.h\"",
+        "#include \"../device/r4300/cp0.h\""
+      ],
+      [
+        "#include \"main/util.h\"",
+        "#include \"util.h\""
+      ]
+    ],
+    "mupen64plus/main/rom.h": [
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../api/m64p_types.h\""
+      ]
+    ],
+    "mupen64plus/main/sdl_key_converter.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/main/util.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/main/workqueue.h": [
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/osal/dynamiclib.h": [
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../api/m64p_types.h\""
+      ]
+    ],
+    "mupen64plus/osd/osd.h": [
+      [
+        "#include \"main/list.h\"",
+        "#include \"../main/list.h\""
+      ],
+      [
+        "#include \"osal/preproc.h\"",
+        "#include \"../osal/preproc.h\""
+      ]
+    ],
+    "mupen64plus/plugin/dummy_audio.h": [
+      [
+        "#include \"api/m64p_plugin.h\"",
+        "#include \"../api/m64p_plugin.h\""
+      ],
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../api/m64p_types.h\""
+      ]
+    ],
+    "mupen64plus/plugin/dummy_input.h": [
+      [
+        "#include \"api/m64p_plugin.h\"",
+        "#include \"../api/m64p_plugin.h\""
+      ],
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../api/m64p_types.h\""
+      ]
+    ],
+    "mupen64plus/plugin/dummy_rsp.h": [
+      [
+        "#include \"api/m64p_plugin.h\"",
+        "#include \"../api/m64p_plugin.h\""
+      ],
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../api/m64p_types.h\""
+      ]
+    ],
+    "mupen64plus/plugin/dummy_video.h": [
+      [
+        "#include \"api/m64p_plugin.h\"",
+        "#include \"../api/m64p_plugin.h\""
+      ],
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../api/m64p_types.h\""
+      ]
+    ],
+    "mupen64plus/plugin/plugin.h": [
+      [
+        "#include \"api/m64p_common.h\"",
+        "#include \"../api/m64p_common.h\""
+      ],
+      [
+        "#include \"api/m64p_plugin.h\"",
+        "#include \"../api/m64p_plugin.h\""
+      ],
+      [
+        "#include \"api/m64p_types.h\"",
+        "#include \"../api/m64p_types.h\""
+      ]
+    ]
+  },
+  "module_headers": [
+    "mupen64plus/api/m64p_common.h",
+    "mupen64plus/api/m64p_config.h",
+    "mupen64plus/api/m64p_debugger.h",
+    "mupen64plus/api/m64p_frontend.h",
+    "mupen64plus/api/m64p_plugin.h",
+    "mupen64plus/api/m64p_types.h",
+    "mupen64plus/api/m64p_vidext.h"
+  ],
+  "smoke": "smoke/main.c",
+  "smoke_flags": [
+    "-std=gnu11"
+  ],
+  "link": [
+    "z"
+  ]
+}
