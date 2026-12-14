@@ -30,7 +30,7 @@ Mupen64Plus would take from its own front end and from SDL:
   `OverrideVideoFunctions`, `ScreenshotRomOpen` and `TakeScreenshot`;
 - SDL threads, mutexes, condition variables and timers (`compat/SDL`).
 
-`smoke/main.c` defines all of them. Link `z` as well.
+`smoke/main.c` defines all of them. Link `z` and the CoreFoundation framework as well (`osal/files_macos.c` uses CFBundle).
 
 | Platform | Minimum OS | Architectures |
 | --- | --- | --- |
